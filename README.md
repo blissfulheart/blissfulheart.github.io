@@ -1,23 +1,69 @@
-# Shumin Chen · Academic Pages
+<div align="center">
 
-This homepage adapts [Academic Pages](https://github.com/academicpages/academicpages.github.io/tree/c433dbd4f9f8295b9c010e33d764699220abf83b). The original MIT license is included. The single-page layout, sidebar, author profile, masthead and related includes come from the theme. The stylesheet, section content and navigation behavior are customized. The portrait and personal information are not offered for reuse.
+# Shumin Chen
 
-## 维护
+**Wuqiong College · Tsinghua University**
 
-- 个人资料、邮箱和 GitHub 地址在 _config.yml 中。
-- 修改 _pages/about.html 的段落可更新简介、研究兴趣和体育经历。保留开头的三条横线及其包围的配置。
-- 修改 _data/milestones.yml 更新教育和获奖经历，修改 _data/results.yml 更新比赛成绩。新增记录时复制一条完整记录，保留空格缩进。
-- 修改 _data/navigation.yml 更新导航，替换 images/portrait.jpg 更新头像。
-- 论文公开后，在 _publications 新增一个 .md 文件，按下方格式写入。没有论文时整栏自动隐藏。
+[Academic homepage](https://blissfulheart.github.io/) · [Research](https://blissfulheart.github.io/#research) · [Education & honors](https://blissfulheart.github.io/#milestones) · [Sports](https://blissfulheart.github.io/#sports)
 
-    ---
-    title: "Paper title"
-    paperurl: "https://example.org/paper"
-    venue: "Venue and year"
-    ---
+Maintained by [Shumin Chen (@blissfulheart)](https://github.com/blissfulheart)
 
-## 预览与发布
+[![Check academic site](https://github.com/blissfulheart/blissfulheart.github.io/actions/workflows/check.yml/badge.svg?branch=main)](https://github.com/blissfulheart/blissfulheart.github.io/actions/workflows/check.yml)
 
-安装 Ruby 和 Bundler 后在项目根目录运行 bundle install，然后运行 bundle exec jekyll serve 并打开 http://localhost:4000/ 。本模板的资源路径按根目录单页站点设计。
+</div>
 
-本项目使用 GitHub Pages 的 Jekyll 构建。发布时移除旧版根目录的 index.html，避免与 _pages/about.html 的永久链接冲突。仓库设置中选择 main 分支根目录。工作流检查布局、头像及邮箱。
+I study diffusion models for visual and multimodal generation. My interests range from image inpainting and joint audio-visual generation to guidance during sampling and efficient model distillation. This site also records my time at Tsinghua, including a few highlights from the badminton court and the orienteering course.
+
+[![Desktop preview of Shumin Chen’s academic homepage](.github/preview/desktop.png)](https://blissfulheart.github.io/)
+
+[Mobile preview](.github/preview/mobile.png) · [中文维护指南](.github/MAINTENANCE.md) · [Build history](https://github.com/blissfulheart/blissfulheart.github.io/actions)
+
+## Editing the site
+
+The homepage is a single Jekyll page. The profile, navigation and dated entries live in YAML files so they can be edited independently of the layout.
+
+| Content | Source |
+| --- | --- |
+| Name, affiliation, email and GitHub account | [Site configuration](_config.yml) |
+| Biography, research and sports introduction | [Homepage](_pages/about.html) |
+| Education and scholarships | [Milestones](_data/milestones.yml) |
+| Competition results | [Sports results](_data/results.yml) |
+| Section links | [Navigation](_data/navigation.yml) |
+| Profile photograph | [Portrait](images/portrait.jpg) |
+| Typography, layout and motion | [Styles](assets/css/main.css) and [interactions](assets/js/nav.js) |
+
+<details>
+<summary><strong>Adding a publication</strong></summary>
+
+Create a Markdown file such as <code>_publications/2027-01-01-paper.md</code> with the following front matter. Replace the example values with public bibliographic information. The section stays hidden until its first entry.
+
+```yaml
+---
+title: "Paper title"
+venue: "Conference or journal, year"
+paperurl: "https://example.org/paper"
+---
+```
+
+</details>
+
+## Local development
+
+With Ruby 3.2 and Bundler installed, run the following commands from the repository root.
+
+```sh
+bundle install
+bundle exec jekyll serve
+```
+
+Open [localhost:4000](http://localhost:4000/). Restart Jekyll after editing the site configuration. To run the same build check as CI, use `bundle exec jekyll build --strict_front_matter`.
+
+GitHub Pages publishes from the root of `main`. The [validation workflow](.github/workflows/check.yml) checks the build, portrait, email link and research section.
+
+## Credits and reuse
+
+[Shumin Chen](https://github.com/blissfulheart) maintains this personal site. Its layout and author sidebar are adapted from [Academic Pages](https://github.com/academicpages/academicpages.github.io/tree/c433dbd4f9f8295b9c010e33d764699220abf83b), which builds on [Minimal Mistakes](https://github.com/mmistakes/minimal-mistakes).
+
+This repository preserves the upstream Git history, so its contributor list also includes [the theme’s contributors](https://github.com/academicpages/academicpages.github.io/graphs/contributors). Thank you to everyone who developed and maintained these themes.
+
+The template code is distributed under the [MIT license](LICENSE). Please replace the portrait, screenshots and personal information before reusing the site.
