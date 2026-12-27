@@ -1,0 +1,33 @@
+---
+layout: single
+permalink: /
+author_profile: true
+---
+<section id="about">
+  <h1>About Me</h1>
+  <p>I joined <a href="https://wqc.tsinghua.edu.cn/EN/About_Wuqiong_College.htm">Wuqiong College</a>, Tsinghua University, in September 2025 as an undergraduate. My research focuses on diffusion models for visual and multimodal generation.</p>
+  <p>I welcome discussions about my research. Please feel free to contact me by <a href="mailto:{{ site.author.email }}">email</a>.</p>
+</section>
+<section id="research">
+  <h2>Research Interests</h2>
+  <p>My research interests include image generation and inpainting, video generation, and joint audio-visual generation. I am particularly interested in diffusion bridges, inference-time guidance for diffusion sampling, efficient post-training, and model distillation.</p>
+</section>
+{% if site.publications.size > 0 %}
+<section><h2>Publications</h2>
+{% for paper in site.publications reversed %}<p><a href="{{ paper.paperurl }}">{{ paper.title | escape }}</a> · {{ paper.venue | escape }}</p>{% endfor %}
+</section>
+{% endif %}
+<section id="milestones">
+  <h2>Education &amp; Honors</h2>
+  {% for item in site.data.milestones %}
+  <div class="row"><time datetime="{{ item.month }}">{{ item.date_label }}</time><span>{{ item.text | escape }}</span></div>
+  {% endfor %}
+</section>
+<section id="sports">
+  <h2>Sports</h2>
+  <p>Badminton is my favorite sport. I also enjoy sprinting and exploring new sports. At Tsinghua, I have competed in badminton, orienteering, and volleyball in the <a href="https://www.tsinghua.edu.cn/xtw/info/1019/1134.htm">Ma Yuehan Cup ↗</a>.</p>
+  {% for item in site.data.results %}
+  <div class="row"><time datetime="{{ item.month }}">{{ item.date_label }}</time><span><b>{{ item.sport }}.</b> {{ item.result | escape }}</span></div>
+  {% endfor %}
+</section>
+

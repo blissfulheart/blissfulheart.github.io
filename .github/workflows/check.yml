@@ -1,0 +1,19 @@
+name: Check academic site
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: ruby/setup-ruby@v1
+        with:
+          ruby-version: "3.2"
+          bundler-cache: true
+      - run: bundle exec jekyll build --strict_front_matter
+      - run: |
+          test -s _site/images/portrait.jpg
+          grep -q 'mailto:' _site/index.html
+          grep -q 'id="research"' _site/index.html
+

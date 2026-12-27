@@ -1,0 +1,17 @@
+title: Shumin Chen
+locale: en-US
+url: "https://blissfulheart.github.io"
+baseurl: ""
+description: Shumin Chen, undergraduate at Wuqiong College, Tsinghua University. Research interests in diffusion models and multimodal generation.
+author:
+  name: Shumin Chen
+  avatar: portrait.jpg
+  bio: Undergraduate Student<br>Wuqiong College<br>Tsinghua University
+  location: Beijing, China
+  email: csm25@mails.tsinghua.edu.cn
+  github: blissfulheart
+include: ["_pages"]
+exclude: [README.md, Gemfile, Gemfile.lock, vendor, LICENSE, NOTICE.md]
+collections:
+  publications:
+    output: false
